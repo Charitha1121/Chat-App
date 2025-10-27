@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Chat App</title>
+<style>
+  body { font-family: Arial; }
+  #chat { border: 1px solid #ccc; padding: 10px; height: 300px; overflow-y: scroll; }
+  #message { width: 80%; }
+</style>
+</head>
+<body>
+
+<div id="chat"></div>
+<input type="text" id="name" placeholder="Your name" />
+<input type="text" id="message" placeholder="Type message..." />
+<button id="send">Send</button>
+
+<script src="https://cdn.socket.io/4.7.2/socket.io.min.js"></script>
+<script>
+const socket = io('http://10.15.124.7:5000'); // Your PC IP
+const chat = document.getElementById('chat');
+const sendBtn = document.getElementById('send');
+const msgInput = document.getElementById('message');
+const nameInput = document.getElementById('name');
+
+// Load previous messages
+fetch('http://10.15.124.7:5000/messages')
+  .then(res => res.json())
+  .then(messages => {
+    messages.forEach(m => {
+      chat.innerHTML += `<p><b>${m.sender}:</b> ${m.text}</p>`;
+    });
+  });
+
+// Send message
+sendBtn.addEventListener('click', () => {
+  const text = msgInput.value;
+  const sender = nameInput.value || 'Anonymous';
+  if (!text) return;
+  socket.emit('sendMessage', { text, sender });
+  msgInput.value = '';
+});
+
+// Receive message
+socket.on('receiveMessage', msg => {
+  chat.innerHTML += `<p><b>${msg.sender}:</b> ${msg.text}</p>`;
+  chat.scrollTop = chat.scrollHeight;
+});
+</script>
+
+</body>
+</html>
