@@ -31,3 +31,35 @@ This project aims to create a lightweight yet powerful platform that enables ins
    npm create vite@latest chat-app-frontend --template react
    cd chat-app-frontend
    npm install
+### ⚙️ 2. Backend Setup (Node.js + Socket.io)
+1. Initialize backend
+   mkdir chat-app-backend
+   cd chat-app-backend
+   npm init -y
+   npm install express socket.io cors
+### 💬 3. Connect Frontend and Backend
+
+The React frontend uses the socket.io-client package to connect to http://localhost:5000.
+
+Messages sent from one user are broadcast to all connected users instantly.
+
+### ✅ Conclusion
+
+This project successfully implements a real-time chat system using React and Socket.io, demonstrating the potential of WebSocket-based communication.
+It can be extended to include:
+User authentication
+Private/group chats
+Voice/video call integration
+Message storage using MongoDB
+This chat app showcases the fundamentals of modern web communication and event-driven architecture.
+### 🚀 Run Instructions
+# In one terminal
+cd chat-app-backend
+node server.js
+
+# In another terminal
+cd chat-app-frontend
+npm run dev
+
+### 🧑‍💻 Author
+BODDUPALLY CHARITHA
